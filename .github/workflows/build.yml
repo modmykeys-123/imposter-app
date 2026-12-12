@@ -15,6 +15,9 @@ jobs:
       - name: Unzip the app
         run: unzip -q imposter-app.zip -d project
 
+      - name: Remove broken plugin line
+        run: sed -i '/foojay-resolver-convention/d' project/settings.gradle.kts
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
