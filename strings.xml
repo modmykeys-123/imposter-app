@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">IMPOSTER</string>
+    <string name="tagline">One secret word. One fake voice. Find the imposter.</string>
+    <string name="action_create_room">Create Room</string>
+    <string name="action_join_code">Join with Code</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_start_game">Start Game</string>
+    <string name="action_leave_room">Leave Room</string>
+    <string name="action_play_again">Play Again</string>
+    <string name="action_share_code">Share Code</string>
+    <string name="action_done_speaking">Done Speaking</string>
+    <string name="action_skip_to_voting">Skip to Voting</string>
+    <string name="action_ready_to_vote">Ready to Vote</string>
+    <string name="action_confirm_vote">Confirm Vote</string>
+    <string name="action_next_round">Next Round</string>
+    <string name="label_public_rooms">Public Rooms</string>
+    <string name="label_nickname">Nickname</string>
+    <string name="hint_nickname">Enter nickname (2-12 chars)</string>
+    <string name="label_room_code">Room Code</string>
+    <string name="hint_room_code">6-char code</string>
+    <string name="mic_permission_denied">Microphone permission denied. You can still play, type clues, and vote without voice.</string>
+    <string name="error_no_internet">No internet connection detected. Check your network and retry.</string>
+    <string name="error_server_unreachable">Could not reach the game server. Verify the Server URL in Settings.</string>
+    <string name="error_room_closed">This room was closed or is no longer available.</string>
+    <string name="leave_game_confirm_title">Leave Match?</string>
+    <string name="leave_game_confirm_body">Leaving now disconnects you from the current game room.</string>
+</resources>
