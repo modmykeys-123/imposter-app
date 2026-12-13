@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -51,3 +54,10 @@ jobs:
         with:
           name: imposter-apk
           path: project/app/build/outputs/apk/release/app-release.apk
+
+      - name: Publish download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: IMPOSTER latest
+          files: project/app/build/outputs/apk/release/app-release.apk
