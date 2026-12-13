@@ -27,20 +27,27 @@ jobs:
       - name: Accept Android licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
-      - name: Create debug keystore
+      - name: Create signing key
         run: |
+          keytool -genkeypair -v -keystore project/my-upload-key.jks -storepass imposter123 \
+            -alias upload -keypass imposter123 -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Imposter,O=Imposter,C=IN"
           keytool -genkeypair -v -keystore project/debug.keystore -storepass android \
             -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
             -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Build debug APK
+      - name: Build full release APK
         working-directory: project
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/project/my-upload-key.jks
+          STORE_PASSWORD: imposter123
+          KEY_PASSWORD: imposter123
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: imposter-apk
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/app/build/outputs/apk/release/app-release.apk
