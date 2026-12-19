@@ -56,6 +56,7 @@ jobs:
           path: project/app/build/outputs/apk/release/app-release.apk
 
       - name: Publish download link
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
